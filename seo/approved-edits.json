@@ -3,20 +3,20 @@
   "edits": {
     "index.html": {
       "baseline_sha256": "321f67a18fe65be30a2b4da5e8de70d321a51d847bfb5fb7d3787250677dbf1b",
-      "reviewed_sha256": "a80f64c46f1ab0bc5c4f1523e80e9b112cc32c9df909fb7d1973f8dca5746dcb",
-      "reason": "User-authorized school data refresh; original data files retained and production norm calculator unchanged",
+      "reviewed_sha256": "f9669dcd14d78e2233c5fd0ec51f04d7355be183bf1b0863ba2c16eb455f15a0",
+      "reason": "02.12.2026: cikmissorular.pdrkampus.com kaldırıldı; kampüs menüsündeki çıkmış sorular bağlantıları silindi.",
       "runtime_sha256": "778c627c65450befb7e5473e61af292c270355694e17cfdc641e54a843420410"
     },
     "norm-fark-analizi.html": {
       "baseline_sha256": "4ce7da465d7019bc195a8ea8ad1ffb200de8902f27905f908e1b93af9e4c9336",
-      "reviewed_sha256": "4dc3b4dd54351e0e2f470aeeaebd21415a920a9f8156a631b9c526fd3e1f6a87",
-      "reason": "User-requested arrow-free menu styling; application scripts and source data preserved",
+      "reviewed_sha256": "5238b172e8ee235758fde3ba2c0015822e92c4d20cf84c7f90a9433a73448442",
+      "reason": "02.12.2026: cikmissorular.pdrkampus.com kaldırıldı; kampüs menüsündeki çıkmış sorular bağlantıları silindi.",
       "runtime_sha256": "f2bae06fbb1ad6f9305fee9ea7f36ddeb1f37005b62e95b60eaeaa16e13ed625"
     },
     "ogrenci-yeniden-kontrol.html": {
       "baseline_sha256": "98e82bb7930c7e22f41983c7c7d46abebda250dd04061331020d0aa8dfccab24",
-      "reviewed_sha256": "aaec7c80269eb784b767dd9b70cf239cd190d1ad167ee105d2029cb3772b7a37",
-      "reason": "User-requested arrow-free menu styling; application scripts and source data preserved",
+      "reviewed_sha256": "647c9d29a28e4216ce00d021bfa74b7c8cd5e420bd5e1772b499768ec05984dd",
+      "reason": "02.12.2026: cikmissorular.pdrkampus.com kaldırıldı; kampüs menüsündeki çıkmış sorular bağlantıları silindi.",
       "runtime_sha256": "3a9a0b3c7aaac1ff78db6a6d05ef82de220a46cca34ed173a710b71fe4aa5463"
     }
   }

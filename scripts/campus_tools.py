@@ -2,7 +2,6 @@
 from html import escape as E
 PLATFORMS = [
  ('platform','https://pdrkampus.com/','Ana platform','Kaynaklar, rehberler ve meslektaş paylaşımı.'),
- ('questions','https://cikmissorular.pdrkampus.com/','Çıkmış sorular','Yıllara ve konulara göre PDR ÖABT sorularını çöz.'),
  ('analysis','https://analiz.pdrkampus.com/','Sınav analizi','AGS / PDR puan ve sıralama tahminlerini incele.'),
  ('norm','https://norm.pdrkampus.com/','Norm hesaplama','Okul verilerini ve rehber öğretmen normunu incele.')
 ]
