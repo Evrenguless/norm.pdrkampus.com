@@ -24,7 +24,7 @@ source=json.loads(gzip.decompress((site/'data/schools-v1.json.gz').read_bytes())
 assert report['profiles']==len(records) and report['provinces']==81
 assert report['districts']==len(set((r['il'],r['ilce']) for r in records))
 assert set(report['profile_codes'])=={str(r['kurum_kodu']) for r in records}
-assert len(report['paths'])==report['profiles']+report['directory_pages']
+assert len(report['paths'])==report['directory_pages'], 'Tekil kurum profilleri yayımlanmamalı'
 assert len(set(report['paths']))==len(report['paths'])
 assert hashlib.sha256((site/'data/schools-v1.json.gz').read_bytes()).hexdigest()==report['source_sha256']
 ns={'s':'http://www.sitemaps.org/schemas/sitemap/0.9'};index=ET.parse(site/'sitemap.xml');urls=[]
@@ -54,9 +54,10 @@ for position,path in enumerate(report['paths']):
  assert '/assets/logo.png' in file.read_text() and '/assets/school-profile.css' in file.read_text()
 for old,new in report['aliases'].items():
  p=Page();p.feed((site/old.strip('/')/'index.html').read_text());assert p.canonicals==[base+new] and p.cta
-for r in records:
- path=report['profile_codes'][str(r['kurum_kodu'])];p=Page();p.feed((site/path.strip('/')/'index.html').read_text())
- entity=p.schema[0]['@graph'][0];assert entity['name']==r['okul_adi'] and entity['address']['addressRegion']==r['il'] and entity['address']['addressLocality']==r['ilce']
+# 02.12.2026: tekil kurum profilleri yayımlanmaz; hiçbir profil dosyası üretilmemeli.
+for path in report['profile_codes'].values():
+ assert not (site/path.strip('/')/'index.html').exists(), 'Profil yayımlanmamalı: '+path
+assert not report['aliases']
 assert 'schoolProfileTitle' not in (site/'index.html').read_text()
 home=Page();home.feed((site/'index.html').read_text());assert '/okullar/' in home.links, 'Nationwide directory must be reachable from home'
 assert '2.445' in (site/'okul/esenyurt-sezai-karakoc-anadolu-lisesi/index.html').read_text()
