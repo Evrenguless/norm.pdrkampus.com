@@ -128,16 +128,16 @@ def directory(rows,province=None,district=None):
  if province:crumbs+='<span>/</span><a href="'+province_route(province)+'">'+E(province)+'</a>'
  if district:crumbs+='<span>/</span><span>'+E(district)+'</span>'
  crumbs+='</nav>'
- body=crumbs+'<section class="hero"><div><p class="kicker">Kurum profilleri</p><h1>'+E(place)+' okul ve kurum kayıtları</h1><p class="lead directory-intro">Mevcut platform veri setindeki '+fmt(len(rows))+' kurum kaydını inceleyin. Şehir ve ilçe üzerinden her kurumun öğrenci sayısı, rehber öğretmen web listesi ve rehberlik norm analizine ulaşın. Kapsam kaynak veri setine dayanır; tüm resmî ve özel kurumların eksiksiz sayımı değildir.</p><div class="actions"><a class="button primary" href="/">Tüm istatistikleri için ↗</a></div></div></section>'
+ body=crumbs+'<section class="hero"><div><p class="kicker">Kurum profilleri</p><h1>'+E(place)+' okul ve kurum kayıtları</h1><p class="lead directory-intro">Mevcut platform veri setindeki '+fmt(len(rows))+' kurum kaydını inceleyin. Kurum bazında öğrenci sayısı, rehber öğretmen web listesi ve rehberlik norm analizi için norm haritasını kullanın. Kapsam kaynak veri setine dayanır; tüm resmî ve özel kurumların eksiksiz sayımı değildir.</p><div class="actions"><a class="button primary" href="/">Tüm istatistikleri için ↗</a></div></div></section>'
  label='Okul veya kurum ara' if district else 'İlçe ara' if province else 'Şehir ara'
  body+='<label class="directory-search"><span>'+label+'</span><input type="search" id="directorySearch" placeholder="'+label+'" autocomplete="off" aria-controls="directoryResults"></label><p class="directory-count" id="directoryCount" aria-live="polite"></p>'
  if not district:
   key='ilce' if province else 'il';counts=collections.Counter(r[key] for r in rows)
   body+='<div class="district-grid" id="directoryResults">'+''.join('<a class="district-card" data-directory-entry href="'+(district_route(province,d) if province else province_route(d))+'">'+E(d)+'<span>'+fmt(n)+' kayıt →</span></a>' for d,n in sorted(counts.items()))+'</div>'
  else:
-  body+='<section class="panel"><h2>'+E(district)+' kurum profilleri</h2><ul class="institution-list" id="directoryResults">'+''.join('<li data-directory-entry><a href="'+r['route']+'">'+E(r['okul_adi'])+'</a><small>'+E(r['okul_turu'])+' · Kurum kodu '+E(str(r['kurum_kodu']))+'</small></li>' for r in rows)+'</ul></section>'
+  body+='<section class="panel"><h2>'+E(district)+' kurumları</h2><ul class="institution-list" id="directoryResults">'+''.join('<li data-directory-entry><strong>'+E(r['okul_adi'])+'</strong><small>'+E(r['okul_turu'])+' · Kurum kodu '+E(str(r['kurum_kodu']))+'</small></li>' for r in rows)+'</ul><p style="margin-top:16px"><a href="/">Kurum ayrıntılarını norm haritasında incele →</a></p></section>'
  body+='<script src="/assets/school-directory.js" defer></script>'
- return path,document(title,place+' kurumlarının öğrenci ve rehberlik norm analizlerine, okul profillerine ve kaynak kayıtlarına erişin.',path,body,{'@context':'https://schema.org','@type':'CollectionPage','url':BASE+path,'name':title,'inLanguage':'tr-TR'})
+ return path,document(title,place+' kurum kayıtları; öğrenci ve rehberlik norm analizine norm haritasından erişin.',path,body,{'@context':'https://schema.org','@type':'CollectionPage','url':BASE+path,'name':title,'inLanguage':'tr-TR'})
 def main():
  ap=argparse.ArgumentParser();ap.add_argument('--output',type=Path,required=True);args=ap.parse_args();out=args.output.resolve()
  if out==ROOT or ROOT in out.parents:raise ValueError('Output must be outside source checkout')
@@ -153,10 +153,9 @@ def main():
   target=out/path.strip('/')/'index.html';target.parent.mkdir(parents=True,exist_ok=True);target.write_text(content)
  for peers in groups.values():
   for pos,r in enumerate(peers):
-   near=[peers[(pos+i)%len(peers)] for i in range(1,min(5,len(peers)))];content=render(r,near)
-   write(r['route'],content);paths.append(r['route']);codes[str(r['kurum_kodu'])]=r['route']
-   if r['il']=='İstanbul':
-    old=legacy_route(r);write(old,content);aliases[old]=r['route']
+   # 02.12.2026: Tekil kurum profilleri artık yayımlanmaz (55 bin şablon sayfa tarama
+   # yükü ve düşük kalite sinyali). Kurum ayrıntısı norm haritasındadır; il/ilçe dizinleri kalır.
+   codes[str(r['kurum_kodu'])]=r['route']
  directory_paths=[]
  for province,district,rs in [(None,None,rows)]+[(p,None,rs) for p,rs in sorted(provinces.items())]+[(p,d,rs) for (p,d),rs in sorted(groups.items())]:
   path,content=directory(rs,province,district);write(path,content);paths.append(path);directory_paths.append(path)
